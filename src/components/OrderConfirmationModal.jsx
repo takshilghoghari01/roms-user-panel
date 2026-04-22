@@ -16,6 +16,7 @@ const OrderConfirmationModal = ({
   const [showConfirm, setShowConfirm] = useState(false);
   const [showRating, setShowRating] = useState(false);
   const [selectedRating, setSelectedRating] = useState(0);
+  const [orderId, setOrderId] = useState("");
   // const [orderId, setOrderId] = useState(initialOrderId);
   // const [orderItems, setOrderItems] = useState(initialOrderItems);
 
@@ -45,14 +46,22 @@ const OrderConfirmationModal = ({
   };
 
   const handlePaymentClick = async (method) => {
-    setShowConfirm(false);
-    const result = await onPayment(method, tableNumber);
-    if (result.success) {
-      alert("Payment is done");
-      if (onClose) onClose();
-    }
-  };
+  setShowConfirm(false);
 
+  const result = await onPayment(method, tableNumber);
+
+  if (result.success) {
+    // ✅ SET ORDER ID HERE
+    setOrderId(result.orderId || result._id);
+
+    alert("Payment is done");
+
+    // Optional: show rating after payment
+    setShowRating(true);
+
+    if (onClose) onClose();
+  }
+};
   const handleRatingSelect = (rating) => {
     setSelectedRating(rating);
   };
