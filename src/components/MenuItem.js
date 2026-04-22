@@ -14,7 +14,7 @@ function MenuItem({ item, qty, addToCart, changeQty }) {
           item.image?.url || item.image
             ? item.image?.url || item.image.startsWith("data:")
               ? item.image?.url || item.image
-              : `http://localhost:5000/${item.image?.url || item.image}`
+              : `https://roms-backend-1.onrender.com/${item.image?.url || item.image}`
             : "https://placehold.co/200x200"
         }
         alt={item.name}

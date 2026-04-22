@@ -26,7 +26,7 @@ function Categories({ categories, category, setCategory }) {
                 cat.image?.url || cat.image
                   ? cat.image?.url || cat.image.startsWith("data:")
                     ? cat.image?.url || cat.image
-                    : `http://localhost:5000/${cat.image?.url || cat.image}`
+                    : `https://roms-backend-1.onrender.com/${cat.image?.url || cat.image}`
                   : "https://placehold.co/200x200"
               }
               alt={cat.name}

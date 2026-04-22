@@ -69,7 +69,7 @@ function Special({ addToCart }) {
             currentItem.image?.url || currentItem.image
               ? currentItem.image?.url || currentItem.image.startsWith("data:")
                 ? currentItem.image?.url || currentItem.image
-                : `http://localhost:5000/${
+                : `https://roms-backend-1.onrender.com/${
                     currentItem.image?.url || currentItem.image
                   }`
               : "https://placehold.co/800x400"
